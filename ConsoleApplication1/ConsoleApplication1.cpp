@@ -77,7 +77,47 @@ void PrintStack(const ItemStack& stack){
 }
 
 
+#include <iostream>
+#include <cmath>
+using namespace std;
 
+struct Enemy{
+    string name;
+    int hp;
+    int armor;
+};
+
+int CalculateDamage(int baseDamage, float critMultiplier, int armor) {
+    float rawDamage = baseDamage * critMultiplier;
+    float afterArmor = rawDamage - armor;
+    
+    if (afterArmor < 0.0f){
+        afterArmor = 0.0f;
+    }
+    
+    return static_cast<int>(round(afterArmor));
+}
+
+void ApplyDamage(Enemy& enemy, int damage){
+    enemy.hp = max(0, enemy.hp - damage);
+}
+
+int main(){
+    Enemy slime{"Slime", 50, 3};
+    
+    int baseDamage = 20;
+    float critMultiplier = 1.5f;
+    
+    int damage = CalculateDamage(baseDamage, critMultiplier, slime.armor);
+    
+    ApplyDamage(slime, damage);
+    
+    cout << "Enemy: " << slime.name << endl;
+    cout << "Damage: " << damage << endl;
+    cout << "Enemy hp: " << slime.hp << endl;
+    
+    return 0;
+}
 
 
 int main(){ // Точка входа программы с++ или точка запуска программы
@@ -159,30 +199,17 @@ int main(){ // Точка входа программы с++ или точка �
     //
     // Написать функцию ApplyDamage(Enemy& enemy, int damage) // Функция применения урона к врагу
     // Отнимаем здоровье врага
-    // Проверяем, не ушло ди ниже 0
+    // Проверяем, не ушло ли ниже 0
     // Ничего не возвращаем
-    
-    
-    
-    
     
     return 0;  // Сообщаем ОС, что программа завершена успешно и очистить память
 }
 
-struct Enemy{
-    unsigned int hp;
-    int armor;
-};
 
-struct Player{
-    int hp;
-    int baseDamage;
-    float critMultiplier;
-};
 
-int CalculateDamage(int baseDamage, float critMultiplier, int armor){
-    baseDamage
-}
+
+
+
 
 
 
